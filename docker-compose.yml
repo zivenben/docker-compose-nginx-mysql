@@ -1,0 +1,32 @@
+version: "3.9"
+services:
+  web:
+    image: nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
+    networks:
+      - frontend
+  app:
+    image: nginx
+    container_name: app
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+  db:
+    image: mysql:5.7
+    environment:
+      - MYSQL_ROOT_PASSWORD=$[MYSQL_ROOT_PASSWORD]
+      - MYSQL_DATABASE=$[MYSQL_DATABASE]
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - backend
+networks:
+  frontend:
+  backend:
+volumes:
+  dbdata:
